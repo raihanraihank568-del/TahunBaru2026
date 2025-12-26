@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+    <link rel="icon" href="img/flowers.png" type="image/x-icon">
+    <title>Selamat Tahun Baru 2026</title>
+    <style>
+        #love-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999999;
+}
+
+.love-particle {
+    position: fixed;
+    animation: floatUp 2s ease-out forwards;
+    pointer-events: none;
+    user-select: none;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(0);
+    }
+    10% {
+        transform: translateY(-10px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(1.2);
+    }
+}
+/* Disable selection untuk semua teks */
+* {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Tapi kalau ada input/textarea tetap bisa select */
+input, textarea {
+    user-select: text;
+    -webkit-user-select: text;
+}
+/* Tombol Love Blast - Ukuran lebih kecil */
+.love-blast-button {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) scale(0) translateY(50px);
+    padding: 10px 20px; /* Lebih kecil dari 15px 30px */
+    font-size: 0.9rem; /* Lebih kecil dari 1.2rem */
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff6bcb, #ff3366);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    z-index: 999998;
+    box-shadow: 0 0 15px rgba(255, 107, 203, 0.5);
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: none;
+    opacity: 0;
+    animation: buttonAppear 1s ease-out 8s forwards, pulse 2s infinite 9s;
+}
+
+@keyframes buttonAppear {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0) translateY(50px);
+    }
+    50% {
+        transform: translateX(-50%) scale(1.2) translateY(0);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1) translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(255, 107, 203, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 107, 203, 0.8);
+    }
+}
+
+.love-blast-button:hover {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 107, 203, 0.7);
+}
+
+.love-blast-button:active {
+    transform: translateX(-50%) scale(0.95);
+}
+
+/* State disabled saat cooldown */
+.love-blast-button.cooling-down {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+@media screen and (max-width: 768px) {
+    .love-blast-button {
+        bottom: 20px;
+        padding: 8px 16px; /* Lebih kecil lagi di mobile */
+        font-size: 0.8rem;
+    }
+}
+
+ /* Exit Button - Top Right - FINAL VERSION */
+.exit-button {
+    position: fixed;
+    top: 20px !important; /* PENTING: pakai !important */
+    right: 20px !important;
+    bottom: auto !important; /* Override bottom */
+    left: auto !important; /* Override left */
+    transform: none !important; /* Override transform */
+    width: 60px;
+    height: 60px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 999997;
+    font-size: 4rem;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: floatButtonTop 3s ease-in-out infinite, fadeInButton 1s ease-out 8s forwards;
+    filter: drop-shadow(0 5px 25px rgba(255, 107, 203, 0.6));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exit-button::before {
+    content: '❤️';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.5rem;
+}
+
+.exit-button::after {
+    content: '×';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.exit-button:hover {
+    transform: scale(1.15) !important;
+    filter: drop-shadow(0 8px 40px rgba(255, 107, 203, 0.9));
+}
+
+.exit-button:hover::after {
+    animation: spinExit 0.5s ease-in-out;
+}
+
+.exit-button:active {
+    transform: scale(0.95) !important;
+}
+
+@keyframes spinExit {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(180deg); }
+}
+
+/* Float animation untuk posisi atas */
+@keyframes floatButtonTop {
+    0%, 100% { 
+        top: 20px;
+    }
+    50% { 
+        top: 30px;
+    }
+}
+
+@keyframes fadeInButton {
+    to { opacity: 1; }
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .exit-button {
+        width: 55px !important;
+        height: 55px !important;
+        top: 15px !important;
+        right: 15px !important;
+    }
+    
+    .exit-button::before {
+        font-size: 3rem;
+    }
+    
+    .exit-button::after {
+        font-size: 1.8rem;
+    }
+    
+    @keyframes floatButtonTop {
+        0%, 100% { top: 15px; }
+        50% { top: 25px; }
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .exit-button {
+        width: 50px !important;
+        height: 50px !important;
+        top: 12px !important;
+        right: 12px !important;
+    }
+    
+    .exit-button::before {
+        font-size: 2.5rem;
+    }
+    
+    .exit-button::after {
+        font-size: 1.5rem;
+    }
+    
+    @keyframes floatButtonTop {
+        0%, 100% { top: 12px; }
+        50% { top: 22px; }
+    }
+}
+    </style>
+</head>
+
+<body class="container">
+    <div class="night"></div>
+    <div class="flowers">
+      <div class="flower flower--1">
+        <div class="flower__leafs flower__leafs--1">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__white-circle"></div>
+  
+          <div class="flower__light flower__light--1"></div>
+          <div class="flower__light flower__light--2"></div>
+          <div class="flower__light flower__light--3"></div>
+          <div class="flower__light flower__light--4"></div>
+          <div class="flower__light flower__light--5"></div>
+          <div class="flower__light flower__light--6"></div>
+          <div class="flower__light flower__light--7"></div>
+          <div class="flower__light flower__light--8"></div>
+  
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+          <div class="flower__line__leaf flower__line__leaf--3"></div>
+          <div class="flower__line__leaf flower__line__leaf--4"></div>
+          <div class="flower__line__leaf flower__line__leaf--5"></div>
+          <div class="flower__line__leaf flower__line__leaf--6"></div>
+        </div>
+      </div>
+  
+      <div class="flower flower--2">
+        <div class="flower__leafs flower__leafs--2">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__white-circle"></div>
+  
+          <div class="flower__light flower__light--1"></div>
+          <div class="flower__light flower__light--2"></div>
+          <div class="flower__light flower__light--3"></div>
+          <div class="flower__light flower__light--4"></div>
+          <div class="flower__light flower__light--5"></div>
+          <div class="flower__light flower__light--6"></div>
+          <div class="flower__light flower__light--7"></div>
+          <div class="flower__light flower__light--8"></div>
+  
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+          <div class="flower__line__leaf flower__line__leaf--3"></div>
+          <div class="flower__line__leaf flower__line__leaf--4"></div>
+        </div>
+      </div>
+  
+      <div class="flower flower--3">
+        <div class="flower__leafs flower__leafs--3">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__white-circle"></div>
+  
+          <div class="flower__light flower__light--1"></div>
+          <div class="flower__light flower__light--2"></div>
+          <div class="flower__light flower__light--3"></div>
+          <div class="flower__light flower__light--4"></div>
+          <div class="flower__light flower__light--5"></div>
+          <div class="flower__light flower__light--6"></div>
+          <div class="flower__light flower__light--7"></div>
+          <div class="flower__light flower__light--8"></div>
+  
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+          <div class="flower__line__leaf flower__line__leaf--3"></div>
+          <div class="flower__line__leaf flower__line__leaf--4"></div>
+        </div>
+      </div>
+  
+      <div class="grow-ans" style="--d:1.2s">
+        <div class="flower__g-long">
+          <div class="flower__g-long__top"></div>
+          <div class="flower__g-long__bottom"></div>
+        </div>
+      </div>
+  
+      <div class="growing-grass">
+        <div class="flower__grass flower__grass--1">
+          <div class="flower__grass--top"></div>
+          <div class="flower__grass--bottom"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+          <div class="flower__grass__overlay"></div>
+        </div>
+      </div>
+  
+      <div class="growing-grass">
+        <div class="flower__grass flower__grass--2">
+          <div class="flower__grass--top"></div>
+          <div class="flower__grass--bottom"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+          <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+          <div class="flower__grass__overlay"></div>
+        </div>
+      </div>
+  
+      <div class="grow-ans" style="--d:2.4s">
+        <div class="flower__g-right flower__g-right--1">
+          <div class="leaf"></div>
+        </div>
+      </div>
+  
+      <div class="grow-ans" style="--d:2.8s">
+        <div class="flower__g-right flower__g-right--2">
+          <div class="leaf"></div>
+        </div>
+      </div>
+  
+      <div class="grow-ans" style="--d:2.8s">
+        <div class="flower__g-front">
+          <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1">
+            <div class="flower__g-front__leaf"></div>
+          </div>
+          <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2">
+            <div class="flower__g-front__leaf"></div>
+          </div>
+          <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3">
+            <div class="flower__g-front__leaf"></div>
+          </div>
+          <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4">
+            <div class="flower__g-front__leaf"></div>
+          </div>
+          <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5">
+            <div class="flower__g-front__leaf"></div>
+          </div>
+          <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6">
+            <div class="flower__g-front__leaf"></div>
+          </div>
+          <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7">
+            <div class="flower__g-front__leaf"></div>
+          </div>
+          <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8">
+            <div class="flower__g-front__leaf"></div>
+          </div>
+          <div class="flower__g-front__line"></div>
+        </div>
+      </div>
+  
+      <div class="grow-ans" style="--d:3.2s">
+        <div class="flower__g-fr">
+          <div class="leaf"></div>
+          <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
+          <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
+          <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
+          <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
+          <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
+          <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
+          <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
+          <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
+        </div>
+      </div>
+  
+      <div class="long-g long-g--0">
+        <div class="grow-ans" style="--d:3s">
+          <div class="leaf leaf--0"></div>
+        </div>
+        <div class="grow-ans" style="--d:2.2s">
+          <div class="leaf leaf--1"></div>
+        </div>
+        <div class="grow-ans" style="--d:3.4s">
+          <div class="leaf leaf--2"></div>
+        </div>
+        <div class="grow-ans" style="--d:3.6s">
+          <div class="leaf leaf--3"></div>
+        </div>
+      </div>
+  
+      <div class="long-g long-g--1">
+        <div class="grow-ans" style="--d:3.6s">
+          <div class="leaf leaf--0"></div>
+        </div>
+        <div class="grow-ans" style="--d:3.8s">
+          <div class="leaf leaf--1"></div>
+        </div>
+        <div class="grow-ans" style="--d:4s">
+          <div class="leaf leaf--2"></div>
+        </div>
+        <div class="grow-ans" style="--d:4.2s">
+          <div class="leaf leaf--3"></div>
+        </div>
+      </div>
+  
+      <div class="long-g long-g--2">
+        <div class="grow-ans" style="--d:4s">
+          <div class="leaf leaf--0"></div>
+        </div>
+        <div class="grow-ans" style="--d:4.2s">
+          <div class="leaf leaf--1"></div>
+        </div>
+        <div class="grow-ans" style="--d:4.4s">
+          <div class="leaf leaf--2"></div>
+        </div>
+        <div class="grow-ans" style="--d:4.6s">
+          <div class="leaf leaf--3"></div>
+        </div>
+      </div>
+  
+      <div class="long-g long-g--3">
+        <div class="grow-ans" style="--d:4s">
+          <div class="leaf leaf--0"></div>
+        </div>
+        <div class="grow-ans" style="--d:4.2s">
+          <div class="leaf leaf--1"></div>
+        </div>
+        <div class="grow-ans" style="--d:3s">
+          <div class="leaf leaf--2"></div>
+        </div>
+        <div class="grow-ans" style="--d:3.6s">
+          <div class="leaf leaf--3"></div>
+        </div>
+      </div>
+  
+      <div class="long-g long-g--4">
+        <div class="grow-ans" style="--d:4s">
+          <div class="leaf leaf--0"></div>
+        </div>
+        <div class="grow-ans" style="--d:4.2s">
+          <div class="leaf leaf--1"></div>
+        </div>
+        <div class="grow-ans" style="--d:3s">
+          <div class="leaf leaf--2"></div>
+        </div>
+        <div class="grow-ans" style="--d:3.6s">
+          <div class="leaf leaf--3"></div>
+        </div>
+      </div>
+  
+      <div class="long-g long-g--5">
+        <div class="grow-ans" style="--d:4s">
+          <div class="leaf leaf--0"></div>
+        </div>
+        <div class="grow-ans" style="--d:4.2s">
+          <div class="leaf leaf--1"></div>
+        </div>
+        <div class="grow-ans" style="--d:3s">
+          <div class="leaf leaf--2"></div>
+        </div>
+        <div class="grow-ans" style="--d:3.6s">
+          <div class="leaf leaf--3"></div>
+        </div>
+      </div>
+  
+      <div class="long-g long-g--6">
+        <div class="grow-ans" style="--d:4.2s">
+          <div class="leaf leaf--0"></div>
+        </div>
+        <div class="grow-ans" style="--d:4.4s">
+          <div class="leaf leaf--1"></div>
+        </div>
+        <div class="grow-ans" style="--d:4.6s">
+          <div class="leaf leaf--2"></div>
+        </div>
+        <div class="grow-ans" style="--d:4.8s">
+          <div class="leaf leaf--3"></div>
+        </div>
+      </div>
+  
+      <div class="long-g long-g--7">
+        <div class="grow-ans" style="--d:3s">
+          <div class="leaf leaf--0"></div>
+        </div>
+        <div class="grow-ans" style="--d:3.2s">
+          <div class="leaf leaf--1"></div>
+        </div>
+        <div class="grow-ans" style="--d:3.5s">
+          <div class="leaf leaf--2"></div>
+        </div>
+        <div class="grow-ans" style="--d:3.6s">
+          <div class="leaf leaf--3"></div>
+        </div>
+      </div>
+    </div>
+    <script src="main.js"></script>
+    <!-- Tambahkan ini sebelum </body> -->
+<div class="greeting-container">
+    <div class="greetings">
+        <span>S</span>
+        <span>E</span>
+        <span>L</span>
+        <span>A</span>
+        <span>M</span>
+        <span>A</span>
+        <span>T</span>
+    </div>
+    
+    <div class="greetings">
+        <span>T</span>
+        <span>A</span>
+        <span>H</span>
+        <span>U</span>
+        <span>N</span>
+        <div class="word-space"></div>
+        <span>B</span>
+        <span>A</span>
+        <span>R</span>
+        <span>U</span>
+    </div>
+  
+    <div class="greetings">
+        <span>F</span>
+        <span>A</span>
+        <span>R</span>
+        <span>A</span>
+    </div>
+    <div class="message-container">
+        <p class="message">Selamat Tahun Baru 2026! 🎉 Semoga tahun ini lebih banyak kebahagiaan 😄, selalu sehat 💪, dan Allah memudahkan semua urusan kita ✨. Maaf ya kalau tahun lalu aku pernah salah atau kurang berkesan 🙏.</p>
+        <p class="message"> Semoga kita bisa terus jadi versi terbaik dari diri kita 🤗🤍. <br>Tap-tap layarnya far ada efeknya sama klik tombol yang ada dibawah ini ya, scrol ke bawah ⬇︎⬇︎⬇︎</p>
+        <p class="signature">- Raihan Khairul Anam / RPL -</p>
+    </div>
+</div>
+<button id="love-blast-btn" class="love-blast-button">
+    💖 klik Aku! 💖
+</button>
+<!-- Exit Button -->
+<button class="exit-button" onclick="confirmExit()"></button>
+<div id="love-container"></div>
+<script>
+       window.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM Loaded');
+    
+    // Buat container kalau belum ada
+    let loveContainer = document.getElementById('love-container');
+    if (!loveContainer) {
+        loveContainer = document.createElement('div');
+        loveContainer.id = 'love-container';
+        document.body.appendChild(loveContainer);
+    }
+    
+    // Inject CSS untuk animasi blast
+const style = document.createElement('style');
+style.textContent = `
+    #love-container {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        pointer-events: none !important;
+        z-index: 999999 !important;
+        overflow: hidden !important;
+    }
+    .love-particle {
+        position: fixed !important;
+        animation: floatUp 2s ease-out forwards !important;
+        pointer-events: none !important;
+    }
+    .love-particle-blast {
+        position: fixed !important;
+        pointer-events: none !important;
+        will-change: transform, opacity, bottom;
+    }
+    @keyframes floatUp {
+        0% { 
+            opacity: 1; 
+            transform: translateY(0) scale(0); 
+        }
+        10% { 
+            transform: translateY(-10px) scale(1); 
+        }
+        100% { 
+            opacity: 0; 
+            transform: translateY(-150px) scale(1.2); 
+        }
+    }
+    @keyframes blastUp {
+        0% {
+            bottom: -50px;
+            opacity: 1;
+            transform: translateX(0) rotate(0deg) scale(0);
+        }
+        5% {
+            opacity: 1;
+            transform: translateX(0) rotate(20deg) scale(1);
+        }
+        100% {
+            bottom: calc(100vh + 100px);
+            opacity: 0;
+            transform: translateX(var(--drift)) rotate(720deg) scale(1.5);
+        }
+    }
+`;
+document.head.appendChild(style);
+    ;
+    
+    const loveEmojis = ['❤️', '💥', '💖', '💓', '💝', '💞', '💘','🤍'];
+    
+    // Fungsi create love biasa (tap-tap)
+    function createLove(x, y) {
+        const love = document.createElement('div');
+        love.className = 'love-particle';
+        love.textContent = loveEmojis[Math.floor(Math.random() * loveEmojis.length)];
+        love.style.cssText = `
+            position: fixed !important;
+            left: ${x}px !important;
+            top: ${y}px !important;
+            z-index: 999999 !important;
+            pointer-events: none !important;
+            font-size: 30px !important;
+        `;
+        
+        loveContainer.appendChild(love);
+        
+        setTimeout(() => {
+            if (love.parentNode) love.remove();
+        }, 2000);
+    }
+    
+    // Fungsi create love dari bawah (blast)
+function createLoveFromBottom(x, delay) {
+    const allEmojis = ['❤️', '💕', '💖', '💗', '💓', '💝', '💞', '💘', '🌸', '🌺', '✨', '⭐', '🌹','🤍','🤩','😎','🥰','😘','😍','😇','🥶','🤭','😝','😫','😻','😳','☺️','🥳','😏','😜','😆'];
+    
+    const love = document.createElement('div');
+    love.className = 'love-particle-blast';
+    love.textContent = allEmojis[Math.floor(Math.random() * allEmojis.length)];
+    
+    const drift = (Math.random() - 0.5) * 300; // Drift kiri-kanan lebih besar
+    const duration = 3 + Math.random() * 2; // Durasi 3-5 detik (lebih lama)
+    const size = 25 + Math.random() * 25; // Ukuran 25-50px
+    const rotation = Math.random() * 360; // Rotasi awal random
+    
+    love.style.setProperty('--drift', `${drift}px`);
+    love.style.position = 'fixed';
+    love.style.left = x + 'px';
+    love.style.bottom = '-50px';
+    love.style.zIndex = '999999';
+    love.style.pointerEvents = 'none';
+    love.style.fontSize = size + 'px';
+    love.style.animation = `blastUp ${duration}s ease-out ${delay}ms forwards`;
+    love.style.transform = `rotate(${rotation}deg)`;
+    
+    loveContainer.appendChild(love);
+    
+    setTimeout(() => {
+        if (love.parentNode) love.remove();
+    }, (duration * 1000) + delay + 500);
+}
+    
+    // Fungsi LOVE BLAST - ini yang dipanggil tombol
+    function loveBlast() {
+        console.log('LOVE BLAST TRIGGERED!');
+        const numLoves = 50; // Jumlah love
+        const screenWidth = window.innerWidth;
+        
+        for (let i = 0; i < numLoves; i++) {
+            setTimeout(() => {
+                const randomX = Math.random() * screenWidth;
+                const randomDelay = Math.random() * 500;
+                createLoveFromBottom(randomX, randomDelay);
+            }, i * 30);
+        }
+    }
+    
+    // Event listener untuk tombol BLAST dengan cooldown
+const blastBtn = document.getElementById('love-blast-btn');
+if (blastBtn) {
+    console.log('Blast button found!');
+    
+    let isCoolingDown = false;
+    let clickCount = 0;
+    const maxClicks = 2; // Maksimal 2 kali tap
+    const cooldownTime = 5000; // 5 detik cooldown
+    const clickWindow = 1000; // 1 detik window untuk double tap
+    let clickTimer = null;
+    
+    function handleBlast(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        
+        // Cek apakah sedang cooldown
+        if (isCoolingDown) {
+            console.log('Cooldown aktif! Tunggu sebentar...');
+            // Bisa tambahkan feedback visual atau alert
+            blastBtn.textContent = '⏳ Tunggu...';
+            return;
+        }
+        
+        clickCount++;
+        console.log(`Click ${clickCount}/${maxClicks}`);
+        
+        // Reset timer untuk window double tap
+        if (clickTimer) clearTimeout(clickTimer);
+        
+        // Panggil loveBlast
+        loveBlast();
+        
+        // Animasi tombol
+        blastBtn.style.transform = 'translateX(-50%) scale(0.8)';
+        setTimeout(() => {
+            blastBtn.style.transform = 'translateX(-50%) scale(1)';
+        }, 200);
+        
+        // Cek apakah sudah mencapai max clicks
+        if (clickCount >= maxClicks) {
+            // Aktifkan cooldown
+            isCoolingDown = true;
+            blastBtn.classList.add('cooling-down');
+            blastBtn.textContent = '⏳ Tunggu...';
+            
+            console.log('Cooldown dimulai!');
+            
+            // Timer cooldown
+            setTimeout(() => {
+                isCoolingDown = false;
+                clickCount = 0;
+                blastBtn.classList.remove('cooling-down');
+                blastBtn.textContent = '💖 Klik Aku! 💖';
+                console.log('Cooldown selesai!');
+            }, cooldownTime);
+        } else {
+            // Timer untuk reset click count jika tidak double tap
+            clickTimer = setTimeout(() => {
+                clickCount = 0;
+            }, clickWindow);
+        }
+    }
+    
+    blastBtn.addEventListener('click', handleBlast, true);
+    blastBtn.addEventListener('touchend', handleBlast, true);
+} else {
+    console.log('Blast button NOT found!');
+}
+    
+    // Event tap-tap biasa (kecuali klik tombol)
+    window.addEventListener('click', function(e) {
+        if (e.target.closest('button') || e.target.closest('a')) {
+            return; // Skip kalau klik button/link
+        }
+        createLove(e.clientX, e.clientY);
+    }, true);
+    
+    window.addEventListener('touchstart', function(e) {
+        if (e.target.closest('button') || e.target.closest('a')) {
+            return; // Skip kalau touch button
+        }
+        
+        for (let i = 0; i < e.touches.length; i++) {
+            createLove(e.touches[i].clientX, e.touches[i].clientY);
+        }
+    }, { passive: true, capture: true });
+});
+
+// Exit Button Function
+function confirmExit() {
+    // Buat custom confirmation
+    const exitConfirm = confirm("Yakin mau keluar? 💔\nMakasih udah mampir ya far");
+    
+    if (exitConfirm) {
+        // Animasi bye bye
+        document.body.style.animation = 'fadeOut 0.5s ease-out forwards';
+        
+        setTimeout(() => {
+            // Untuk web biasa
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.close();
+            }
+            
+            // Jika tidak bisa close, redirect ke halaman lain
+            setTimeout(() => {
+                window.location.href = 'about:blank';
+            }, 100);
+        }, 500);
+    }
+}
+
+// Animasi fadeOut untuk body
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes fadeOut {
+        to {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+    }
+`;
+document.head.appendChild(style);
+
+    </script>
+</body>
+</html>
+
